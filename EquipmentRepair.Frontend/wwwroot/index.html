@@ -1,0 +1,439 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учет заявок на ремонт</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ececec;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 850px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #bdbdbd;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            padding: 10px 15px;
+            font-weight: bold;
+        }
+
+        .bg-primary {
+            background: #2f6ec2;
+            color: white;
+        }
+
+        .bg-dark {
+            background: #555;
+            color: white;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .col-md-6 {
+            width: 50%;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-control,
+        .form-select {
+            width: 100%;
+            padding: 7px;
+            border: 1px solid gray;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: 1px solid #2f6ec2;
+            background: #2f6ec2;
+            color: white;
+            cursor: pointer;
+        }
+
+            .btn:hover {
+                background: #285ca0;
+            }
+
+        .btn-lg {
+            width: 100%;
+            padding: 10px;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+        }
+
+        .btn-outline-light {
+            background: white;
+            color: #2f6ec2;
+        }
+
+            .btn-outline-light:hover {
+                background: #f0f0f0;
+            }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #dddddd;
+        }
+
+        th,
+        td {
+            border: 1px solid #bfbfbf;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: gray;
+        }
+
+        .text-danger {
+            color: red;
+        }
+
+        .text-white {
+            color: white;
+        }
+
+        .master-text {
+            font-weight: bold;
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        .justify-content-between {
+            justify-content: space-between;
+        }
+
+        .align-items-center {
+            align-items: center;
+        }
+
+        .w-100 {
+            width: 100%;
+        }
+
+        .mb-0 {
+            margin-bottom: 0;
+        }
+
+        .mb-1 {
+            margin-bottom: 5px;
+        }
+
+        .mb-3 {
+            margin-bottom: 15px;
+        }
+
+        .mb-4 {
+            margin-bottom: 20px;
+        }
+
+        .mb-5 {
+            margin-bottom: 25px;
+        }
+
+        .p-0 {
+            padding: 0;
+        }
+
+        .p-4 {
+            padding: 15px;
+        }
+
+        .ps-4 {
+            padding-left: 10px;
+        }
+
+        .pe-4 {
+            padding-right: 10px;
+        }
+
+        .py-3 {
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .py-4 {
+            padding-top: 15px;
+            padding-bottom: 15px;
+        }
+
+        .py-5 {
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .fw-bold {
+            font-weight: bold;
+        }
+
+        .fw-semibold {
+            font-weight: bold;
+        }
+
+        .fw-medium {
+            font-weight: normal;
+        }
+
+        .small {
+            font-size: 12px;
+        }
+
+        @media (max-width:900px) {
+
+            .container {
+                width: 95%;
+            }
+
+            .row {
+                display: block;
+            }
+
+            .col-md-6 {
+                width: 100%;
+            }
+
+            .card-header {
+                display: block;
+            }
+
+            .btn-sm {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="py-5">
+
+    <div class="container" style="max-width: 900px;">
+        <h1 class="text-center mb-5 fw-bold text-dark">Сервис ремонта оборудования</h1>
+
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-primary text-white py-3">
+                <h5 class="card-title mb-0 fw-semibold">Оставить новую заявку</h5>
+            </div>
+            <div class="card-body p-4">
+                <form id="requestForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="equipmentSelect" class="form-label fw-medium">Выберите оборудование *</label>
+                            <select id="equipmentSelect" class="form-select" required>
+                                <option value="" disabled selected>Загрузка списка...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="employeeSelect" class="form-label fw-medium">Назначить сотрудника (опционально)</label>
+                            <select id="employeeSelect" class="form-select">
+                                <option value="" selected>-- Не назначать --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="description" class="form-label fw-medium mb-1">Описание неисправности *</label>
+                        <textarea id="description" class="form-control" rows="3" placeholder="Опишите, что именно произошло..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-medium">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0 fw-semibold">Список активных заявок</h5>
+                <button id="refreshBtn" class="btn btn-sm btn-outline-light px-3">Обновить данные</button>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Дата создания</th>
+                                <th>Оборудование</th>
+                                <th>Описание проблемы</th>
+                                <th class="pe-4">Назначенный мастер</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTableBody">
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">Загрузка данных...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'https://localhost:7229';
+
+        const equipmentSelect = document.getElementById('equipmentSelect');
+        const employeeSelect = document.getElementById('employeeSelect');
+        const requestForm = document.getElementById('requestForm');
+        const requestsTableBody = document.getElementById('requestsTableBody');
+        const refreshBtn = document.getElementById('refreshBtn');
+
+        async function loadEquipments() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/equipments`);
+                if (!response.ok) throw new Error();
+                const equipments = await response.json();
+
+                equipmentSelect.innerHTML = '<option value="" disabled selected>-- Выберите из списка --</option>';
+                equipments.forEach(eq => {
+                    const opt = document.createElement('option');
+                    opt.value = eq.id;
+                    opt.textContent = eq.name;
+                    equipmentSelect.appendChild(opt);
+                });
+            } catch (e) {
+                equipmentSelect.innerHTML = '<option value="" disabled>Ошибка загрузки оборудования</option>';
+            }
+        }
+
+        async function loadEmployees() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/employees`);
+                if (!response.ok) throw new Error();
+                const employees = await response.json();
+
+                employeeSelect.innerHTML = '<option value="" selected>-- Оставить без мастера --</option>';
+                employees.forEach(emp => {
+                    const opt = document.createElement('option');
+                    opt.value = emp.id;
+                    opt.textContent = `${emp.name} (${emp.position})`;
+                    employeeSelect.appendChild(opt);
+                });
+            } catch (e) {
+                employeeSelect.innerHTML = '<option value="">Ошибка загрузки сотрудников</option>';
+            }
+        }
+
+        async function loadRequests() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/requests`);
+                if (!response.ok) throw new Error();
+                const requests = await response.json();
+
+                if (requests.length === 0) {
+                    requestsTableBody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-5">Заявок на ремонт пока нет</td></tr>`;
+                    return;
+                }
+
+                requestsTableBody.innerHTML = '';
+                requests.forEach(req => {
+                    const row = document.createElement('tr');
+
+                    const date = new Date(req.dateTime).toLocaleString('ru-RU', {
+                        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                    });
+
+                    const eqName = req.equipment ? req.equipment.name : 'Не указано';
+                    const empName = req.employee
+                        ? `<span class="master-text">${req.employee.name}</span>`
+                        : '<span class="text-muted small">Не назначен</span>';
+
+                    row.innerHTML = `
+                            <td class="ps-4"><small class="text-muted">${date}</small></td>
+                            <td><strong>${eqName}</strong></td>
+                            <td>${req.description}</td>
+                            <td class="pe-4">${empName}</td>
+                        `;
+                    requestsTableBody.appendChild(row);
+                });
+            } catch (e) {
+                requestsTableBody.innerHTML = `<tr><td colspan="4" class="text-center text-danger py-4">Нет связи с сервером API</td></tr>`;
+            }
+        }
+
+        requestForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const empValue = employeeSelect.value;
+            const dto = {
+                description: document.getElementById('description').value,
+                equipmentId: equipmentSelect.value,
+                employeeId: empValue === "" ? null : empValue
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/requests`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dto)
+                });
+
+                if (response.ok) {
+                    alert('Заявка успешно зарегистрирована!');
+                    requestForm.reset();
+                    loadRequests();
+                } else {
+                    const errorText = await response.text();
+                    alert(`Ошибка сервера: ${errorText}`);
+                }
+            } catch (e) {
+                alert('Не удалось отправить запрос. Проверьте запущен ли бэкенд.');
+            }
+        });
+
+        refreshBtn.addEventListener('click', loadRequests);
+
+        function init() {
+            loadEquipments();
+            loadEmployees();
+            loadRequests();
+        }
+
+        init();
+    </script>
+</body>
+</html>

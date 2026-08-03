@@ -1,0 +1,6 @@
+@EquipmentRepairApi_HostAddress = http://localhost:5031
+
+GET {{EquipmentRepairApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

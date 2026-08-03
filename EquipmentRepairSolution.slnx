@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="EquipmentRepair.Api/EquipmentRepair.Api.csproj" />
+  <Project Path="EquipmentRepair.Frontend/EquipmentRepair.Frontend.csproj" Id="2a021ab0-2fa1-4811-a45c-82e8fcf55ac9" />
+  <Project Path="EquipmentRepair.WebService/EquipmentRepair.WebService.csproj" Id="8636abc9-a04e-4837-ae4e-2e2d6caadf52" />
+</Solution>
